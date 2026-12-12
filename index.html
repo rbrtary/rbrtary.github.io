@@ -216,7 +216,7 @@ const ME = {
     "Currently looking for an internship."
   ],
   education: [
-    { school: "Soegijapranata Catholic University", degree: "Informatics · Artificial Intelligence & Big Data", years: "2024 – present" }
+    { school: "Soegijapranata Catholic University", degree: "Informatics · Artificial Intelligence & Big Data", years: "2024 – present", courses: "Database Programming, Relational DBMS, Data Visualization, Decision Support Systems, Artificial Intelligence, Statistics, Software Engineering, Client-Server Computing, Computer Networks, Network Security" }
   ],
   projects: [
     { name: "api-mini-social-media", desc: "REST API for posts, comments, likes and private messages, with JWT authentication and a console that shows every request.", stack: "Laravel 13 · MySQL · JWT · Blade", live: "https://rest-api-social-media.vercel.app/" },
@@ -293,7 +293,7 @@ const C = {
     ? ME.experience.map(e => `<div class="proj"><div class="t">${opt(e.role, "", ` <span class="d">@</span> `)}${esc(e.org)}${opt(e.years, ` <span class="d">· `, `</span>`)}</div>${opt(e.desc, "<div>", "</div>")}</div>`).join("")
     : `<span class="d">$ cat experience.log\n(empty) — first internship loading...</span>` },
   education: { d: "where I study", run: () => ME.education.map(e =>
-    `<div class="proj"><div class="t">${ph(e.school)}</div><div>${esc(e.degree)}</div>${opt(e.years, `<div class="d">`, `</div>`)}</div>`).join("") },
+    `<div class="proj"><div class="t">${ph(e.school)}</div><div>${esc(e.degree)}</div>${opt(e.years, `<div class="d">`, `</div>`)}${opt(e.courses, `<div class="d">Coursework: `, `</div>`)}</div>`).join("") },
   achievements: { d: "awards & competitions", run: () =>
     ME.achievements.map(a => `<span class="a">★</span> <span class="b">${esc(a.name)}</span>${opt(a.note, ` <span class="d">— `, `</span>`)}`).join("\n") },
   certifications: { d: "courses & certificates", run: () => ME.certifications.length
