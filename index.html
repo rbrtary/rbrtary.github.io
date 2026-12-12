@@ -206,44 +206,46 @@ const ME = {
   role: "AI & Big Data Student",
   location: "Semarang, Indonesia",
   photo: "avatar.jpg",             // put avatar.jpg next to index.html
-  tagline: "an AI & Big Data student who builds backend and data projects.",
+  tagline: "an Informatics (AI & Big Data) student who builds and deploys web apps.",
   about: [
-    "I study Artificial Intelligence & Big Data at Soegijapranata Catholic University",
-    "in Semarang. I like the part where raw data turns into something you can",
-    "query, model and ship, and I build backend APIs on the side.",
-    "Comfortable with Python and SQL, on both Windows and Linux.",
-    "Currently looking for an internship (backend / data)."
+    "I study Informatics, majoring in Artificial Intelligence & Big Data, at",
+    "Soegijapranata Catholic University in Semarang.",
+    "I like software development and working with databases: REST APIs,",
+    "information systems and client-server apps.",
+    "I have also taught programming and math, and work well in a team.",
+    "Currently looking for an internship."
   ],
   education: [
-    { school: "Soegijapranata Catholic University", degree: "Artificial Intelligence & Big Data", years: "[2024] – present" }
+    { school: "Soegijapranata Catholic University", degree: "Informatics · Artificial Intelligence & Big Data", years: "2024 – present" }
   ],
   projects: [
-    { name: "api-mini-social-media", desc: "[One line: what the API does, e.g. users, posts, likes, auth.]", stack: "[stack]", link: "https://github.com/rbrtary/minisocialmedia" },
-    { name: "portoconect", desc: "[One line: what Portoconect does and your part in it.]", stack: "[stack]", link: "https://github.com/rbrtary/portoconect" },
-    { name: "library-information-system", desc: "Information system for managing a library's books, members and loans.", stack: "[stack]", link: "" },
-    { name: "review-search-engine", desc: "Full-text search over Amazon product reviews (Kaggle) in PostgreSQL: tsvector columns, GIN index, ts_rank ranking.", stack: "PostgreSQL · SQL · Python", link: "" },
-    { name: "leakage-free-ml-pipeline", desc: "Group ML project: preprocessing and model wrapped in a scikit-learn Pipeline so scaling is fitted on training data only.", stack: "Python · pandas · scikit-learn", link: "" }
+    { name: "api-mini-social-media", desc: "REST API for posts, comments, likes and private messages, with JWT authentication and a console that shows every request.", stack: "Laravel 13 · MySQL · JWT · Blade", live: "https://rest-api-social-media.vercel.app/" },
+    { name: "portoconect", desc: "Helps students build an ATS-friendly portfolio. Team of 4; I worked on the frontend and UI/UX.", stack: "Laravel · Vue · JavaScript · HTML · CSS", live: "https://porto-connect-mu.vercel.app/" },
+    { name: "palugada-nusantara", desc: "Marketplace prototype for daily goods and regional specialties, with Midtrans payment integration. Product data is sample data.", stack: "JavaScript · Node.js (Express) · PostgreSQL", live: "https://palugada-nusantara.vercel.app/" },
+    { name: "arsipku", desc: "Records management: incoming and outgoing letters, archive loans with overdue reminders, search, CSV export, backup and restore.", stack: "HTML · CSS · JavaScript · localStorage", live: "https://arsipku-sistem-kearsipan.vercel.app/", link: "https://github.com/rbrtary/sistem-kearsipan" },
+    { name: "caturlab", desc: "Chess analysis and training in the browser: Stockfish top-3 move arrows, game reviews, a sparring bot and game statistics.", stack: "JavaScript · WebAssembly · PWA", live: "https://rbrtary.github.io/caturlab/#analisis", link: "https://github.com/rbrtary/caturlab" }
   ],
   skills: {
-    "languages": ["Python", "SQL", "Bash"],
-    "backend":   ["REST API", "PostgreSQL"],
-    "data / ml": ["pandas", "NumPy", "scikit-learn", "OpenCV"],
-    "tools":     ["Git", "VS Code", "Windows & Linux"]
+    "web":       ["PHP (Laravel)", "Python", "JavaScript (Vue, React)", "HTML", "CSS", "REST API"],
+    "database":  ["SQL", "MySQL", "PostgreSQL"],
+    "devops":    ["Ubuntu Linux", "Git & GitHub", "Docker", "GitHub Actions", "SSH", "server deployment"],
+    "network":   ["IP, router & LAN configuration"],
+    "other":     ["UI/UX (Figma)", "Problem solving", "Team collaboration"]
   },
   experience: [
-    { role: "Internal", org: "BEM FIKOM", years: "1 year", desc: "[What you did in the student executive board.]" },
-    { role: "Teacher", org: "Komunitas Papua, Beasiswa Freeport SCU", years: "[years]", desc: "[Who you taught and what.]" },
-    { role: "[Role]", org: "Soe.Sip", years: "[years]", desc: "[What you did.]" },
-    { role: "Owner", org: "Food & snack small business", years: "[years]", desc: "Ran a small food and snack business on the side." }
+    { role: "Teacher, programming & math", org: "Komunitas Papua, Beasiswa Freeport SCU", years: "Aug 2025 – Jan 2026", desc: "" },
+    { role: "Stand crew", org: "Matcha Soe.Sip", years: "Feb – Apr 2026", desc: "" },
+    { role: "Seller", org: "Food & snacks", years: "", desc: "" },
+    { role: "Internal Division", org: "BEM, Faculty of Computer Science (organization)", years: "2024 – 2025", desc: "" }
   ],
   achievements: [
-    { name: "1st place, IDEAFEST 2025", note: "[category / what you built]" }
+    { name: "1st place, IDEAFEST 2025 (PT SPIL × SCU)", note: "Digitalization of the Shipping & Logistics Business Competition" }
   ],
   certifications: [
-    { name: "KelasFullstack", issuer: "Codepolitan", year: "[year]" }
+    { name: "Fullstack Web Development Course", issuer: "Codepolitan", year: "" }
   ],
   contact: {
-    email: "robertaryawanharta@gmail.com",
+    email: "robertaryawan762378@gmail.com",
     github: "github.com/rbrtary",
     linkedin: "linkedin.com/in/roberthartono"
   },
@@ -284,7 +286,7 @@ const C = {
     `Hi, I'm <span class="b">${esc(ME.name)}</span>, ${esc(ME.tagline)}\n\nWelcome to my interactive portfolio terminal.\nType <button class="cmd" data-run="help">'help'</button> to see all commands, or click one in the menu above.` },
   about: { d: "who I am", run: () => ME.about.map(esc).join("\n") },
   projects: { d: "things I've built", run: () => ME.projects.map(p =>
-    `<div class="proj"><div class="t">${esc(p.name)}</div>${opt(p.desc, "<div>", "</div>")}<div class="chips">${[ph(p.stack), p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">repo ↗</a>` : ""].filter(Boolean).join(" · ")}</div></div>`).join("") },
+    `<div class="proj"><div class="t">${esc(p.name)}</div>${opt(p.desc, "<div>", "</div>")}<div class="chips">${[ph(p.stack), p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">live ↗</a>` : "", p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">repo ↗</a>` : ""].filter(Boolean).join(" · ")}</div></div>`).join("") },
   skills: { d: "tools & languages", run: () =>
     `<div class="grid2">${Object.entries(ME.skills).map(([k,v]) => `<span class="u">${esc(k)}</span><span>${v.map(esc).join(" · ")}</span>`).join("")}</div>` },
   experience: { d: "work history", run: () => ME.experience.length
@@ -307,7 +309,7 @@ const C = {
     const info = [
       `<span class="u">${ME.user}</span>@<span class="u">${ME.host}</span>`, "-----------------",
       `<span class="u">Location</span>: ${esc(ME.location)}`, `<span class="u">Role</span>: ${esc(ME.role)}`,
-      `<span class="u">Langs</span>: ${ME.skills.languages.map(esc).join(", ")}`,
+      `<span class="u">Stack</span>: Laravel, JavaScript, Python, SQL`,
       `<span class="u">Status</span>: open to internship`, `<span class="u">Award</span>: ${esc(ME.achievements[0].name)}`, `<span class="u">Uptime</span>: ${uptime()}`
     ].join("\n");
     return `<div class="neo"><pre>${art}</pre><div>${info}</div></div>`;
